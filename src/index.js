@@ -11,12 +11,12 @@ app.use(express.json());
 
 app.get('/api/health', (req, res) => {
   res.json({
-    status: 'ok',
+    status: 'ok-v2',
+    message: 'Nueva versión desplegada con Render + GHCR 🚀',
     env: process.env.NODE_ENV || 'dev',
     time: new Date().toISOString()
   });
 });
-
 
 let items = [
   { id: 1, name: 'Item inicial', done: false }
