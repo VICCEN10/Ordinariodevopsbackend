@@ -11,8 +11,8 @@ app.use(express.json());
 
 app.get('/api/health', (req, res) => {
   res.json({
-    status: 'ok-v2',
-    message: 'Nueva versión desplegada con Render + GHCR 🚀',
+    status: 'ok-v3',
+    message: 'Cambio hecho para probar CI/CD automático ✅',
     env: process.env.NODE_ENV || 'dev',
     time: new Date().toISOString()
   });
@@ -59,5 +59,5 @@ app.put('/api/items/:id/done', (req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`🚀 API escuchando en puerto ${PORT}`);
+  console.log(` API escuchando en puerto ${PORT}`);
 });
