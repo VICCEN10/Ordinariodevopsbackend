@@ -11,8 +11,8 @@ app.use(express.json());
 
 app.get('/api/health', (req, res) => {
   res.json({
-    status: 'ok-v3',
-    message: 'Cambio hecho para probar CI/CD automático ✅',
+    status: 'ok-v4',
+    message: 'Ultimo cambio hecho para el video',
     env: process.env.NODE_ENV || 'dev',
     time: new Date().toISOString()
   });
