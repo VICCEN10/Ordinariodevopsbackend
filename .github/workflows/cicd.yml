@@ -28,9 +28,16 @@ jobs:
         password: ${{ secrets.GITHUB_TOKEN }}
 
     - name: Build and push Docker image
+      env:
+        OWNER: ${{ github.repository_owner }}
       run: |
-        IMAGE_ID=${{ env.REGISTRY }}/${{ github.repository_owner }}/${{ env.IMAGE_NAME }}
-        echo "Building image: $IMAGE_ID:latest"
+        OWNER_LC=$(echo "${OWNER}" | tr '[:upper:]' '[:lower:]')
+        IMAGE_ID=${{ env.REGISTRY }}/${OWNER_LC}/${{ env.IMAGE_NAME }}
+        echo "IMAGE_ID=$IMAGE_ID"
 
+        # Build
         docker build -t $IMAGE_ID:latest .
+
+        # Push
         docker push $IMAGE_ID:latest
+
